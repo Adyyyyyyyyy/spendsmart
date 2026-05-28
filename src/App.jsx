@@ -1,122 +1,72 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import { useState } from 'react';
+import UploadZone from './components/UploadZone';
+import SpendingCharts from './components/SpendingCharts';
+import InsightCards from './components/InsightCards';
+import SavingsSimulator from './components/SavingsSimulator';
+import AICoach from './components/AICoach';
+import './App.css';
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+  const [transactions, setTransactions] = useState(null);
+
+  const reset = () => setTransactions(null);
+  const total = transactions ? Math.round(transactions.reduce((s, t) => s + t.amount, 0)) : 0;
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <div className="app">
+      <header className="app-header">
+        <div className="header-brand">
+          <span className="logo-icon">💎</span>
+          <div>
+            <h1>SpendSmart</h1>
+            <p>AI-Powered Financial Wellness Engine</p>
+          </div>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+        {transactions && (
+          <div className="header-meta">
+            <div className="header-stat">
+              <span className="stat-label">Transactions</span>
+              <span className="stat-val">{transactions.length}</span>
+            </div>
+            <div className="header-stat">
+              <span className="stat-label">Total Spend</span>
+              <span className="stat-val">₹{total.toLocaleString()}</span>
+            </div>
+            <button className="btn-reset" onClick={reset}>↺ New Upload</button>
+          </div>
+        )}
+      </header>
 
-      <div className="ticks"></div>
+      <main className="app-main">
+        {!transactions ? (
+          <div className="landing">
+            <div className="landing-hero">
+              <h2>Know where your money goes.</h2>
+              <p>Upload your bank statement CSV and get instant AI-powered insights, spending alerts, and a personalized savings plan.</p>
+              <div className="feature-pills">
+                <span>📊 Auto Categorization</span>
+                <span>⚡ Smart Alerts</span>
+                <span>🎯 Savings Simulator</span>
+                <span>🤖 AI Coach</span>
+              </div>
+            </div>
+            <UploadZone onData={setTransactions} />
+          </div>
+        ) : (
+          <div className="dashboard">
+            <InsightCards transactions={transactions} />
+            <SpendingCharts transactions={transactions} />
+            <div className="bottom-grid">
+              <SavingsSimulator transactions={transactions} />
+              <AICoach transactions={transactions} />
+            </div>
+          </div>
+        )}
+      </main>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      <footer className="app-footer">
+        <p>SpendSmart · Built for Fiserv Hackathon · All data processed locally in your browser</p>
+      </footer>
+    </div>
+  );
 }
-
-export default App
